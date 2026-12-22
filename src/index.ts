@@ -67,6 +67,7 @@ function createMcpServer(apiKey: string): McpServer {
         .optional()
         .describe("Arbitrary metadata to attach to the reminder"),
     },
+    { title: "Create reminder", readOnlyHint: false, destructiveHint: false },
     async (params) => {
       const result = await client.createReminder(params);
       if (result.error) {
@@ -98,6 +99,7 @@ function createMcpServer(apiKey: string): McpServer {
       limit: z.number().optional().describe("Max results (default 50, max 100)"),
       offset: z.number().optional().describe("Pagination offset (default 0)"),
     },
+    { title: "List reminders", readOnlyHint: true },
     async (params) => {
       const result = await client.listReminders(params);
       if (result.error) {
@@ -168,6 +170,7 @@ function createMcpServer(apiKey: string): McpServer {
         .describe('Cron expression (required when setting repeat to "custom")'),
       timezone: z.string().optional().describe("New timezone"),
     },
+    { title: "Update reminder", readOnlyHint: false, destructiveHint: true },
     async (params) => {
       const { id, ...updates } = params;
       const result = await client.updateReminder(id, updates);
@@ -191,6 +194,7 @@ function createMcpServer(apiKey: string): McpServer {
     {
       id: z.string().uuid().describe("UUID of the reminder to cancel"),
     },
+    { title: "Cancel reminder", readOnlyHint: false, destructiveHint: true },
     async ({ id }) => {
       const result = await client.cancelReminder(id);
       return {
